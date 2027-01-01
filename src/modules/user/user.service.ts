@@ -1,6 +1,6 @@
 import type { NewUser } from "../../db/schema/users";
 import * as userRepository from "./user.repository";
-import { CreateUserInputType } from "./user.validation";
+import { CreateUserInputType, UpdateUserInputType } from "./user.validation";
 //what is namespace import
 
 export const getAllUsers = () => {
@@ -26,7 +26,7 @@ export const createUser = async (payload: CreateUserInputType) => {
   };
 };
 
-export const updateUser = async (id: number, payload: Partial<NewUser>) => {
+export const updateUser = async (id: number, payload: UpdateUserInputType) => {
   // user exists ?
   const existing = await userRepository.findById(id);
   if (!existing) {
